@@ -42,8 +42,7 @@ app.get('/algo',(req,res,next)=>{
 
 app.post('/cambiarEstado',(req,res,next)=>{
     if(req.body.id!=undefined){
-
-    
+        
         console.log(req.body.id);
 
         console.log(req.body.state);
