@@ -4,14 +4,15 @@ var PORT    = 3000;
 
 var express = require('express');
 var app     = express();
-var connection   = require('./mysql-connector');
+//var connection   = require('./mysql-connector');
 
 
 app.use(express.json()); 
 
 app.use(express.static('/home/node/app/static/'));
+var router = require("./routes/index.route")
 
-
+/*
 app.get('/devices/', function(req, res, next) {
     connection.query("SELECT * FROM Devices",function(error,respuesta,campos){
         if(error!=null){
@@ -38,6 +39,7 @@ app.get('/algo',(req,res,next)=>{
   
     res.send("<h1>Hola mundo</h1>");
 }) 
+*/
 /*
 app.post('/cambiarEstado',(req,res,next)=>{
     if(req.body.id!=undefined){
@@ -51,7 +53,7 @@ app.post('/cambiarEstado',(req,res,next)=>{
     }
 })
 */
-
+/*
 app.get('/devices/:id', function(req, res, next) {
      connection.query("SELECT * FROM Devices where id= "+req.params.id,function(error,respuesta,campos){
         if(error!=null){
@@ -209,9 +211,12 @@ app.delete('/devices/:id', async (req, res) => {
         res.status(500).json({ error: 'Error en BackEnd' });
     }
 })
+*/
+
+app.use("/", router());
 
 app.listen(PORT, function(req, res) {
-    console.log(`NodeJS API running correctly on PORT ${PORT} and FE on PORT http://localhost:8000`);
+    console.log(`NodeJS API running correctly on PORT ${PORT} -- website: http://localhost:8000`);
 });
 
 //=======[ End of file ]=======================================================
