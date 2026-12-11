@@ -8,7 +8,6 @@
       <script type="text/javascript" src="js/persona.js"></script>
       <script type="text/javascript" src="js/usuario.js"></script>
       <script type="text/javascript" src="js/device.js"></script>
-      <script type="text/javascript" src="js/frameWork.js"></script>
       <script type="text/javascript" src="js/main.js"></script>
       
       <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -26,28 +25,71 @@
             </nav>	
             <!-- Page Body -->
             <div class="container">
-<a class="waves-effect waves-light btn modal-trigger" href="#modal1">Modal</a>
+
              <div class="row">
 
-             
                 <div class="col s6"> 
-                    <h2>Dispositivos ya cargados</h2>
+                    <h2>Dispositivos registrados</h2>
                     <ul id="dFormulario" class="collection">
-                    
                     </ul>
-                </div>     
-           
-             
-
-                <br/>
-                <h3>Smart Home Web Client!</h3>
-                <br/>
+                </div>    
+                
                 <div class="row">
-                    <div class="input-field col s12 m12 l12 xl12">
-                        <textarea id="textarea_1" class="materialize-textarea" style="height: 150px;" readonly></textarea>
+                    <div class="col s12">
+                        <a id="btnAbrirAgregar" class="waves-effect waves-light btn modal-trigger" href="#modal-agregar" >
+                            + Añadir Dispositivo
+                        </a>
                     </div>
+                </div>
+
+                <div id="modal-agregar" class="modal">
+                    <div class="modal-content">
+                        <h4 id="modal-titulo">Nuevo Dispositivo</h4>
+                        <form id="form-nuevo-device">
+                            
+                            <div class="input-field">
+                                <input id="input-name" type="text" placeholder="Ej. Lampara dormitorio" required>
+                                <label for="input-name" class="active">Nombre Dispositivo</label>
+                            </div>
+
+                            <div class="input-field">
+                                <input id="input-description" type="text" placeholder="Ej. Lámpara LED de techo" required>
+                                <label for="input-description" class="active">Descripcion</label>
+                            </div>
+
+
+                            <div class="input-field">
+                                <select id="select-type">
+                                    <option value="" disabled selected>Tipo Dispositivo</option>
+                                    <option value="0">Iluminación</option>
+                                    <option value="1">Persiana</option>
+                                    <option value="2">Enchufe</option>
+                                    <option value="3">Climatización</option>
+                                </select>
+                                <label for="select-type">Tipo de Dispositivo</label>
+                            </div>
+
+                        </form>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" id="btnCancelar" class="modal-close waves-effect waves-red btn-flat">
+                            Cancelar
+                        </button>
+                        <button type="button" id="btnAgregar" class="waves-effect waves-light btn">
+                            Agregar
+                        </button>
+                    </div>
+                </div>
+           
+                 
+            </div>  
+
+                <h3>Smart Home Web Client!</h3>
+                <div class="row">
+                    
                     <div class="col s4 m4 l2 xl2">
-                        <button class="btn waves-effect waves-light button-view" name="hello_button" id="btn">Consultar</button>
+                        <button class="btn waves-effect waves-light button-view" name="hello_button" id="btn">Refresh</button>
                     </div>
                 </div>
             </div>	
@@ -72,49 +114,6 @@
             </div>
         </footer>
 		<!--JavaScript at end of body for optimized loading-->
-	<!-- Modal Structure -->
-  <div id="modal1" class="modal">
-    <div class="modal-content">
-         <div col s6 style="height: 40%;">
-                    
-                    <h2>Formulario</h2>
-                    <p id="parrafo" > 
-                        dsakjkñadsñlkjsadñlk  adas 
-                    </p>
-       
-
-                    <div class="row">
-
-                        <div class="input-field col s6 m3 l3 lx1">
-                            <input id="iNombre" placeholder="Jose" type="text" class="validate">
-                            <label for="iNombre">Nombre</label>
-                        </div>
-                  
-                        <div class="input-field col s6 l3">
-                            <input id="iPasswor" type="password"> 
-                            <label for="iPasswor">Contraseña</label>
-                        </div>
-                        <div class="col s6 l3">
-                        <input type="date">
-                        </div>
-                        <div class="col s6 l3">
-                            
-                        <button  id="btnGuardar" class="btn waves-effect waves-light" >
-                            Guardar
-                            <i class="material-icons right">create</i>
-                        </button>
-                          <p>
-                            <label>
-                                <input id="iCheck" type="checkbox"   />
-                                <span>Guardar contraseña</span>
-                            </label>
-                            </p>
-                        </div>
-                    </div>
-                </div>  
-                </div>  
-    </div>
-
-  </div>
+	
     </body>
   </html>

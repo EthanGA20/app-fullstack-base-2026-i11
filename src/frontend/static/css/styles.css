@@ -14,8 +14,16 @@ main {
     font-size:x-large;
     font-weight: bold;
 }
-.correcto{
-    color: rgba(29, 202, 61, 0.884);
-    font-size:x-large;
-    font-weight: bold;
+
+#btnAbrirAgregar {
+    background-color:#124580
+}
+
+#btnAgregar {
+    background-color:#124580
+}
+
+#btnCancelar {
+    background-color: red;
+    color: aliceblue;
 }
