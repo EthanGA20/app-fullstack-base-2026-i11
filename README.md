@@ -231,6 +231,7 @@ Para obtener un dispositivo especifico
     }
 ]
 ```
+</details>
 
 ### Agregar un dispositivo
 
@@ -297,14 +298,10 @@ URL: http://localhost:8000/devices (POST)
 
 </details>
 
-</details>
-
 
 
 
 ### Editar dispositivo
-
-![architecture](doc/editDevice.png)
 
 ### Frontend
 
@@ -363,8 +360,6 @@ http://localhost:8000/devices/:id (PUT)
 ``` 
 </details>
 
-</details>
-
 ### Eliminar un dispositivo
 
 ### Frontend
@@ -394,8 +389,6 @@ Resultado esperado con ID inexistente:
     "error": "No hay ID"
 }
 ```
-</details>
-
 </details>
 
 ### Actulizar status de un dispositivo
