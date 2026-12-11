@@ -5,17 +5,15 @@
 Web App Full Stack Base
 =======================
 
-*Ayudaría mucho si apoyaras este proyecto con una ⭐ en Github!*
-
 Este proyecto es una aplicación web fullstack que se ejecuta sobre el ecosistema `Docker`. Está compuesta por un compilador de `TypeScript` que te permite utilizar este superset de JavaScript para poder programar un `cliente web`. También tiene un servicio en `NodeJS` que te permite ejecutar código en backend y al mismo tiempo disponibilizar el código del cliente web para interactar con el servicio. Además tiene una `base de datos` MySQL que puede interactuar con el backend para guardar y consultar datos, y de manera adicional trae un `administrador` de base de datos para poder administrar la base en caso que lo necesites.
 
-La aplicación IoT de base que viene con este proyecto se encarga de crear una tabla llamada `Devices` en la base de datos, y la idea es que vos puedas desarrollar el código de backend y frontend que te permita controlar desde el navegador el estado de los devices de un hogar inteligente - *como pueden ser luces, TVs, ventiladores, persianas, enchufes y otros* - y almacenar los estados de cada uno en la base de datos. 
+La aplicación IoT de base que viene con este proyecto se encarga de crear una tabla llamada `Devices` en la base de datos, y la idea es que vos puedas desarrollar el código de backend y frontend que te permita controlar desde el navegador el estado de los devices de un hogar inteligente - *como pueden ser luces, persiana, persianas, enchufes inteligentes y dispositivos de climatización* - y almacenar los estados de cada uno en la base de datos. 
 
 Realizando estas tareas vas a a tener una aplicación fullstack IoT del mundo real que utiliza tecnologías actuales en la que un backend es capaz de interactuar con una DB para cumplir con las peticiones de control que se le mandan desde el cliente web.
 
 En esta imagen podés ver una posible implementación del cliente web que controla los artefactos del hogar.
 
-![architecture](doc/webapp-example-1.png)
+![architecture](doc/principal.png)
 
 ## Comenzando 🚀
 
@@ -35,10 +33,10 @@ Continua con la descarga del código cuando tengas las dependencias instaladas y
 
 ### Descargar el código
 
-Para descargar el código, lo más conveniente es que realices un `fork` de este proyecto a tu cuenta personal haciendo click en [este link](https://github.com/gotoiot/app-fullstack-base/fork). Una vez que ya tengas el fork a tu cuenta, descargalo con este comando (acordate de poner tu usuario en el link):
+Para descargar el código se debe ejecutar el siguiente comando :
 
 ```
-git clone https://github.com/USER/app-fullstack-base.git
+git clone https://github.com/EthanGA20/app-fullstack-base-2026-i11.git
 ```
 
 > En caso que no tengas una cuenta en Github podes clonar directamente este repo.
@@ -131,6 +129,13 @@ En la siguiente ilustración podés ver cómo está organizado el proyecto para 
 ├── doc                         # documentacion general del proyecto
 └── src                         # directorio codigo fuente
 │   ├── backend                 # directorio para el backend de la aplicacion
+|       ├──controllers          # directorio de capa de presentacion
+            ├── devices.controller.js # codigo que recibe peticiones de una api
+        ├──routes               #directorio de rutas de las peticiones
+            ├──devices.route.js # codigo que vincula peticiones respectivas
+            ├──index.route.js   # codigo que conecta las URLs segun funcionalidad
+        ├──services             # directorio de lógica del negocio
+            ├──devices.service.js # codigo para gestionar informacion de los dispositivos
 │   │   ├── index.js            # codigo principal del backend
 │   │   ├── mysql-connector.js  # codigo de conexion a la base de datos
 │   │   ├── package.json        # configuracion de proyecto NodeJS
@@ -156,42 +161,293 @@ En esta sección podés ver los detalles específicos de funcionamiento del cód
 
 <details><summary><b>Mira los detalles de implementación</b></summary><br>
 
-### Agregar un dispositivo
+### Listar dispositivos creados
 
-Completá los pasos para agregar un dispositivo desde el cliente web.
+### Frontend
+![architecture](doc/principal.png)
+
+Se esta usando FETCH para comunicacion en BackEnd.
+
+### Backend
+<details><summary><b>Ver los endpoints disponibles</b></summary><br>
+
+```
+URL: http://localhost:8000/devices (GET)
+```
+#### Status 200 OK
+```json
+[
+    {
+        "id": 1,
+        "name": "Lampara 1",
+        "description": "Luz living",
+        "state": 1,
+        "type": 0
+    },
+    {
+        "id": 2,
+        "name": "Lampara 2",
+        "description": "Luz cocina",
+        "state": 0,
+        "type": 0
+    },
+    {
+        "id": 3,
+        "name": "Velador",
+        "description": "Velador living",
+        "state": 1,
+        "type": 0
+    },
+    {
+        "id": 4,
+        "name": "Persiana 1",
+        "description": "Persiana living",
+        "state": 1,
+        "type": 1
+    }
+]
+```
+#### Satus 500 internal error
+```json
+{ 
+    "mensaje": "No funciono la consulta" }
+```
+
+
+```
+URL: http://localhost:8000/devices/:id (GET)
+
+Para obtener un dispositivo especifico
+```
+#### Status 200 OK
+```json
+[ //ejemplo donde id = 7
+    {
+        "id": 7,
+        "name": "Enchufe 1",
+        "description": "Lorem ipsum",
+        "state": 0,
+        "type": 2
+    }
+]
+```
+
+### Agregar un dispositivo
 
 ### Frontend
 
-Completá todos los detalles sobre cómo armaste el frontend, sus interacciones, etc.
+![architecture](doc/newDevice.png)
+
+Donde:
+    - "Nombre dispositivo" es un input de entrada
+    - "Descripcion" es un input de entrada
+    - "Tipo de dispositivo" es un seletor despegable con los valores: Iluminacion, Persiana, Enchufe, Climatizacion
+    - "Nombre dispositivo" y "Descripcion" son valores obligatorios.
+
+Se esta usando FETCH para comunicacion en BackEnd.
+
+```
+method: "POST",
+                headers: {
+                    "Content-Type": "application/json; charset=UTF-8"
+                },
+                body: {
+                    name: nombre device,
+                    description: description device,
+                    state: 0,
+                    type: type device
+                }
+```
 
 ### Backend
 
-Completá todos los detalles de funcionamiento sobre el backend, sus interacciones con el cliente web, la base de datos, etc.
 
 <details><summary><b>Ver los endpoints disponibles</b></summary><br>
 
-Completá todos los endpoints del backend con los metodos disponibles, los headers y body que recibe, lo que devuelve, ejemplos, etc.
-
-1) Devolver el estado de los dispositivos.
+```
+URL: http://localhost:8000/devices (POST)
+```
+#### Status 201 Created
+1) Dato de entrada para creacion de dispositivos
 
 ```json
 {
-    "method": "get",
-    "request_headers": "application/json",
-    "request_body": "",
-    "response_code": 200,
-    "request_body": {
-        "devices": [
-            {
-                "id": 1,
-                "status": true,
-                "description": "Kitchen light"
-            }
-        ]
-    },
+	"name": "Enchufe 2",
+    "description": "Enchufe prueba 2",
+    "state": 0,
+    "type": 2
 }
 ``` 
 
+2) Datos de salida
+```json
+{
+    "message": "Dispositivo creado",
+    "id": 8 //Numero generado por autoincremento en la base de datos.
+}
+```
+
+#### Status 500 Error inerno
+1) Datos de salida (sin json de entrada)
+```json
+{
+    "error": "Error al guardar el dispositivo"
+}
+```
+
+</details>
+
+</details>
+
+
+
+
+### Editar dispositivo
+
+![architecture](doc/editDevice.png)
+
+### Frontend
+
+![architecture](doc/editDevice.png)
+
+1) Datos de entrada
+
+```
+fetch(`http://localhost:8000/devices/${id}`, {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json; charset=UTF-8"
+                },
+                body: {
+                    name: name,
+                    description: description,
+                    type: type
+                }
+})
+```
+
+
+### Backend
+
+<details><summary><b>Endpoints disponibles</b></summary><br>
+
+Endpoint:
+```
+http://localhost:8000/devices/:id (PUT)
+
+```
+
+#### Status 200 OK
+
+1) Dato de entrada
+```json
+{ // json de ejemplo 
+	"name": "Lampara 3",
+    "description": "Lampara prueba nuevo endpoint",
+    "type": 2
+}
+``` 
+2) Dato de salida
+```json
+{
+    "mensaje": "Registro actualizado correctamente",
+    "affectedRows": 1
+}
+```
+#### Status 404 Not found
+1) Dato de salida con id inexistente
+```json
+{
+    "error": "No se encontró el dispositivo"
+}
+``` 
+</details>
+
+</details>
+
+### Eliminar un dispositivo
+
+### Frontend
+![architecture](doc/deleteDevice.png)
+
+
+### Backend
+
+<details><summary><b>Ver los endpoints disponibles</b></summary><br> 
+
+Endpoint:
+```
+http://localhost:8000/devices/:id (DELETE)
+```
+Resultado esperado con ID existente:
+```
+204 No Content
+```
+
+Resultado esperado con ID inexistente:
+```
+404 Not Found
+```
+
+```json
+{
+    "error": "No hay ID"
+}
+```
+</details>
+
+</details>
+
+### Actulizar status de un dispositivo
+
+### Frontend
+
+1) Datos de entrada
+```
+fetch(`http://localhost:8000/updateStatusDevice/${disp.id}`, {
+                method: 'PATCH',
+                headers: {
+                    'Content-Type': 'application/json; charset=UTF-8'
+                },
+                body: JSON.stringify({ state: estadoNumerico })
+})
+```
+
+### Backend
+
+<details><summary><b>Ver los endpoints disponibles</b></summary><br> 
+
+Endpoint:
+```
+http://localhost:8000/updateStatusDevice/:id (PATCH)
+```
+
+1) Dato de entrada con id existente
+```json
+{
+    "state": "1"
+}
+```
+2) Resultado esperado
+```
+200 OK
+```
+```json
+{
+    "mensaje": "Estado actualizado correctamente",
+    "affectedRow": 1
+}
+```
+3) Resultado esperado con ID inexistente:
+```
+404 Not Found
+```
+
+```json
+{
+    "error": "No se encontró el dispositivo"
+}
+```
 </details>
 
 </details>
@@ -212,39 +468,6 @@ En esta sección podés ver las tecnologías más importantes utilizadas.
 * [TypeScript](https://www.typescriptlang.org/) - Superset de JavaScript tipado y con clases.
 
 </details>
-
-## Contribuir 🖇️
-
-Si estás interesado en el proyecto y te gustaría sumar fuerzas para que siga creciendo y mejorando, podés abrir un hilo de discusión para charlar tus propuestas en [este link](https://github.com/gotoiot/app-fullstack-base/issues/new). Así mismo podés leer el archivo [Contribuir.md](https://github.com/gotoiot/gotoiot-doc/wiki/Contribuir) de nuestra Wiki donde están bien explicados los pasos para que puedas enviarnos pull requests.
-
-## Sobre Goto IoT 📖
-
-Goto IoT es una plataforma que publica material y proyectos de código abierto bien documentados junto a una comunidad libre que colabora y promueve el conocimiento sobre IoT entre sus miembros. Acá podés ver los links más importantes:
-
-* **[Sitio web](https://www.gotoiot.com/):** Donde se publican los artículos y proyectos sobre IoT. 
-* **[Github de Goto IoT:](https://github.com/gotoiot)** Donde están alojados los proyectos para descargar y utilizar. 
-* **[Comunidad de Goto IoT:](https://groups.google.com/g/gotoiot)** Donde los miembros de la comunidad intercambian información e ideas, realizan consultas, solucionan problemas y comparten novedades.
-* **[Twitter de Goto IoT:](https://twitter.com/gotoiot)** Donde se publican las novedades del sitio y temas relacionados con IoT.
-* **[Wiki de Goto IoT:](https://github.com/gotoiot/doc/wiki)** Donde hay información de desarrollo complementaria para ampliar el contexto.
-
-## Muestas de agradecimiento 🎁
-
-Si te gustó este proyecto y quisieras apoyarlo, cualquiera de estas acciones estaría más que bien para nosotros:
-
-* Apoyar este proyecto con una ⭐ en Github para llegar a más personas.
-* Sumarte a [nuestra comunidad](https://groups.google.com/g/gotoiot) abierta y dejar un feedback sobre qué te pareció el proyecto.
-* [Seguirnos en twitter](https://github.com/gotoiot/doc/wiki) y dejar algún comentario o like.
-* Compartir este proyecto con otras personas.
-
-## Autores 👥
-
-Las colaboraciones principales fueron realizadas por:
-
-* **[Agustin Bassi](https://github.com/agustinBassi)**: Ideación, puesta en marcha y mantenimiento del proyecto.
-* **[Ernesto Giggliotti](https://github.com/ernesto-g)**: Creación inicial del frontend, elección de Material Design.
-* **[Brian Ducca](https://github.com/brianducca)**: Ayuda para conectar el backend a la base de datos, puesta a punto de imagen de Docker.
-
-También podés mirar todas las personas que han participado en la [lista completa de contribuyentes](https://github.com/###/contributors).
 
 ## Licencia 📄
 
